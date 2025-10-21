@@ -1,0 +1,261 @@
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="stylesheet" href="http://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        
+            <div class="header">
+                <div class="menu" onclick="scrollElement('1')">World Map</div>
+                <div class="menu" onclick="scrollElement('2')">World Happiness Index  - Historical Country wise</div>
+                <div class="menu" onclick="scrollElement('3')"> Compare Country Happiness with other metrics</div>
+                <div class="menu" onclick="scrollElement('4')">Complex Custom Analysis </div>
+            </div>
+     
+        <div class="section first" id="1">
+                <div class="section-title">
+                    World Happiness Progress 
+                </div>
+        <div class="section-body">    
+        <div style="width:40%;margin: 25px 21%;display: inline-block;">
+            
+            <div style="display:inline-block;padding-right:15px; " class="inline">Select A Year:  </div>   
+            <div style="display:inline-block;width:70%" class="inline">
+                <div id="slider" style="width:100%" >
+                 
+                </div>
+             </div>
+             <div id="custom-handle" class="ui-slider-handle inline"></div>
+        </div> 
+       
+        <div onCLick="autoSlide()" style="border-radius:10px;display: inline-block;background: steelblue;color:white;padding:5px;font-size: 16px;cursor: pointer;">Auto Slide</div> 
+        <div style="width:40%;margin: -10px 21%;display: inline-block;">
+                <input type="radio"  onClick="changeRadioValue()" name="type" value="happiness" checked> Show Happiness Index<br>
+                <input type="radio"  onClick="changeRadioValue()" name="type" value="happiness_change"> Show Happiness Change<br>
+        </div>
+        <div id="map">
+
+            <div class="btn-group-vertical" role="group" aria-label="..." id="float-button-group">
+                <button type="button" class="btn btn-default" id="zoom-in"><span class="glyphicon glyphicon-zoom-in" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-default" id="zoom-out"><span class="glyphicon glyphicon-zoom-out" aria-hidden="true"></span></button>
+                <button type="button" class="btn btn-default" id="reset"><span class="glyphicon glyphicon-screenshot" aria-hidden="true"></span></button>
+                <input type="range" value="1" min="1" max="8" orient="vertical" id="map-zoomer"/>
+            </div>
+           
+        </div>
+        <div style="margin:auto auto;width:1100px;font-family: sans-serif">
+            <i>*Click on country/circle to zoom in</i>
+        </div>
+    </div>      
+    </div>
+
+    <div class="section" id="2">
+            <div class="section-title">
+                World Happiness Index  - Historical Country wise
+            </div>
+    <div class="section-body">   
+            <div style="width:40%; margin: 23px 10px 10% 10%;display: inline">  
+            
+            <label>Please Select Country: </label>   
+            
+           </div>
+           <div style="width:40%;margin: 20px 1%; display: inline-block">
+           <select stlye="width:1px" class="js-example-basic-multiple" name="states[]" multiple="multiple">
+                    
+            </select>
+           </div>
+        </br>
+           
+    <div id="line" style="height:500px">
+
+       
+    </div>
+   
+</div>      
+</div>
+<div class="section" id="3">
+        <div class="section-title">
+           Compare Country Happiness with other metric
+        </div>
+<div class="section-body">   
+        <div style="width:40%; margin: 23px 10px 10% 10%;display: inline">  
+        
+        <label>Please Select Country: </label>   
+        
+       </div>
+       <div style="width:40%;margin: 20px 1%; display: inline-block">
+       <select stlye="width:1px" class="js-example-basic-multiple2" name="states[]" multiple="multiple">
+                
+        </select>
+       </div>
+    </br>
+       <div style="width:40%; margin: 23px 10px 10% 10%;display: inline">  
+        
+            <label>Please select Metric </label>   
+            
+           </div>
+           <div style="width:40%;margin: 20px 1%; display: inline-block">
+           <select id="metric">
+                   <option value="GDP" selected>GDP</option> 
+                   <option value="Corruption" selected>Corruption</option> 
+                   <option value="Working" selected>Working Hours</option> 
+                   
+                   <option value="Life Expectancy" selected>Life Expectancy</option> 
+                   
+            </select>
+           </div>
+<div id="compare" style="height:500px">
+
+   
+</div>
+
+</div>      
+</div>
+<div class="section" id="4">
+        <div class="section-title">
+          Complex Custom Analysis 
+        </div>
+<div class="section-body">   
+    <div style="width:40%;margin: 25px 10%;display: inline-block;">
+            
+        <div style="display:inline-block;padding-right:15px; " class="inline"><label>Select A Year: </label> </div>   
+        <div style="display:inline-block;width:70%" class="inline">
+            <select id="graph3Year">
+                
+                <option>2012</option>
+                 <option>2013</option>
+                <option selected> 2014</option>
+                <option >2015</option>
+                
+            </select>
+         </div>
+         
+    </div>  
+    </br>
+       <div style="width:5%; margin: 23px 10px 10% 10%;display: inline">  
+        
+            <label>Please select X Axis value </label>   
+            
+        </div>
+        <div style="width:10%;margin: 20px 1%; display: inline-block">
+           <select id="metricX">
+                <option value="happiness" selected >Happiness</option> 
+                   <option value="GDP" >GDP</option> 
+                   <option value="Corruption" >Corruption</option> 
+                   <option value="Working" >Working Hours</option> 
+                   
+                   <option value="Life Expectancy" >Life Expectancy</option> 
+                   
+            </select>
+        </div>
+        <div style="width:5%; margin: 23px 10px 10% 0%;display: inline">  
+        
+                <label>Please select Y Axis value </label>   
+                
+            </div>
+            <div style="width:10%;margin: 20px 1%; display: inline-block">
+               <select id="metricY">
+                    <option value="happiness" >Happiness</option> 
+                       <option value="GDP" >GDP</option> 
+                       <option value="Corruption" selected>Corruption</option> 
+                       <option value="Working" >Working Hours</option> 
+                       
+                       <option value="Life Expectancy" >Life Expectancy</option> 
+                       
+                </select>
+            </div>
+            <div style="width:5%; margin: 23px 10px 10% 0%;display: inline">  
+        
+                    <label>Please select Radius Scale</label>   
+                    
+                </div>
+                <div style="width:10%;margin: 20px 1%; display: inline-block">
+                   <select id="metricR">
+                        <option value="happiness" >Happiness</option> 
+                           <option value="GDP" selected>GDP</option> 
+                           <option value="Corruption" >Corruption</option> 
+                           <option value="Working" >Working Hours</option> 
+                           
+                           <option value="Life Expectancy" >Life Expectancy</option> 
+                           
+                    </select>
+                </div>
+<div id="bubble">
+
+   
+</div>
+
+</div>      
+</div>
+       
+        
+    </body>
+    <script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.4/js/bootstrap.min.js"></script>
+    <script src="http://d3js.org/d3.v3.min.js"></script>
+    <script src="http://d3js.org/topojson.v1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="csvLoad.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="line.js"></script>
+    <script src="compare.js"></script>
+    <script src="bubble.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+   <script>
+
+       
+      var minYear = 2005,
+          maxYear = 2017;
+    function sleep(delay) {
+        var start = new Date().getTime();
+        while (new Date().getTime() < start + delay);
+      }
+    function autoSlide(){
+   
+        counter=0;
+        for(var i=minYear;i<= maxYear ;i++){
+        
+        (function(i,counter) {
+            var a = setTimeout(function() {
+                $("#slider").slider("value" , i)
+            $( "#custom-handle" ).text( i )
+            drawMap(i,$("input[name='type']:checked").val());
+               
+            }, 1000 * counter);
+        })(i,counter);
+        counter++;
+       }
+        
+    }
+
+     $( function() {
+        
+    var handle = $( "#custom-handle" );
+    
+    $( "#slider" ).slider({
+        min: minYear,
+        max: maxYear,
+        step: 1,
+      create: function() {
+        handle.text( $( this ).slider( "value" ) );
+        handle.text( ui.value );
+      },
+      slide: function( event, ui ) {
+        handle.text( ui.value );
+        drawMap(ui.value,$("input[name='type']:checked").val());
+      }
+    });
+    handle.text( minYear);
+
+   
+  } );
+   </script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/css/bootstrap.min.css">
+    
+</html>
